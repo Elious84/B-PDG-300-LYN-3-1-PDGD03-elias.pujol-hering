@@ -57,7 +57,7 @@ instance Show Mob where
     show (Skeleton item) = myAppend "skeleton holding a " (show item)
     show (Witch Nothing) = "witch"
     show (Witch (Just MagicWand)) = "sorceress"
-    show (Witch (Just item)) =  myAppend "witch holding a" (show item)
+    show (Witch (Just item)) =  myAppend "witch holding a " (show item)
 
 instance HasItem Mob where
     getItem Mummy = Nothing
