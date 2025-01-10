@@ -26,3 +26,6 @@ listToTree (a:as) = addInTree a (listToTree as)
 treeToList :: Tree a -> [a]
 treeToList Empty = []
 treeToList (Node left a right) = treeToList left ++ [a] ++ treeToList right
+
+treeSort :: Ord a => [a] -> [a]
+treeSort l = treeToList(listToTree l)
