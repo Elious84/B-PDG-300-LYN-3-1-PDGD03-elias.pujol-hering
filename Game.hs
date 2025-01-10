@@ -10,10 +10,7 @@ myAppend :: [ a ] -> [ a ] -> [ a ]
 myAppend [] a = a
 myAppend (a:as) y = a : myAppend as y
 
-data Item = Sword
-    | Bow
-    | MagicWand
-    deriving (Eq)
+data Item = Sword | Bow | MagicWand deriving (Eq)
 
 class HasItem a where
     getItem :: a -> Maybe Item
@@ -27,8 +24,7 @@ instance Show Item where
     show Bow = "bow"
     show MagicWand = "magic wand"
 
-data Mob = Mummy | Skeleton Item| Witch (Maybe Item)
-    deriving (Eq)
+data Mob = Mummy | Skeleton Item| Witch (Maybe Item) deriving (Eq)
 
 createMummy :: Mob
 createMummy = Mummy

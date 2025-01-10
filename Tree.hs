@@ -10,7 +10,15 @@ data Tree a = Empty | Node (Tree a) a (Tree a)
 
 
 addInTree :: Ord a => a -> Tree a -> Tree a
-addInTree a Empty = Node Empty a Empty
+addInTree a Empty = (Node Empty a Empty)
 addInTree a (Node l m r)
-    | a < m = Node (addInTree m l) m r
-    | otherwise = Node l m (addInTree m r)
+    | a < m = (Node (addInTree a l) m r)
+    | otherwise = (Node l m (addInTree a r))
+
+instance Functor Tree where
+    fmap _ Empty = Empty
+    fmap f (Node left a right) = Node(fmap f left) (f a) (fmap f right)
+
+listToTree :: Ord a => [a] -> Tree a
+listToTree [] = Empty
+listToTree (a:as) = addInTree a (listToTree as)
