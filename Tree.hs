@@ -29,3 +29,11 @@ treeToList (Node left a right) = treeToList left ++ [a] ++ treeToList right
 
 treeSort :: Ord a => [a] -> [a]
 treeSort l = treeToList(listToTree l)
+
+instance Foldable Tree where
+    foldr fonct acc Empty = acc
+    foldr fonct acc (Node left mid right) = foldr fonct (fonct mid (foldr fonct acc right)) left
+
+
+
+
